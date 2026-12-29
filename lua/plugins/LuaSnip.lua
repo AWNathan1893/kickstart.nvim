@@ -66,3 +66,6 @@ vim.keymap.set(
   '<Leader>L',
   '<Cmd>lua require("luasnip.loaders.from_lua").lazy_load({paths = "~/.config/nvim/LuaSnip/"})<CR><Cmd>echo "Snippets refreshed!"<CR>'
 )
+
+-- enable latex snippets in markdown latex blocks
+require('luasnip').filetype_extend('markdown', { 'tex' })

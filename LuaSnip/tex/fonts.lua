@@ -11,7 +11,7 @@ end
 -- Math context detection
 local tex = {}
 tex.in_mathzone = function()
-  return vim.fn['vimtex#syntax#in_mathzone']() == 1
+  return require 'in_math'()
 end
 tex.in_text = function()
   return not tex.in_mathzone()
@@ -26,7 +26,7 @@ end
 return {
   -- TYPEWRITER i.e. \texttt
   s(
-    { trig = '([^%a])tt', regTrig = true, wordTrig = false, snippetType = 'autosnippet', priority = 2000 },
+    { trig = '(%f[%a])tt', regTrig = true, wordTrig = false, snippetType = 'autosnippet', priority = 2000 },
     fmta('<>\\texttt{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -37,7 +37,7 @@ return {
   ),
   -- ITALIC i.e. \textit
   s(
-    { trig = '([^%a])tii', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])tii', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\textit{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -54,7 +54,7 @@ return {
   ),
   -- MATH ROMAN i.e. \mathrm
   s(
-    { trig = '([^%a])mrm', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mrm', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathrm{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -64,7 +64,7 @@ return {
   ),
   -- MATH SCRIPT i.e. \mathscr
   s(
-    { trig = '([^%a])msc', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])msc', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathscr{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -74,7 +74,7 @@ return {
   ),
   -- MATH FRAKTUR i.e. \mathfrak
   s(
-    { trig = '([^%a])mfr', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mfr', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathfrak{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -84,7 +84,7 @@ return {
   ),
   -- MATH CALIGRAPHY i.e. \mathcal
   s(
-    { trig = '([^%a])mcc', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mcc', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathcal{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -94,7 +94,7 @@ return {
   ),
   -- MATH BOLDFACE i.e. \mathbf
   s(
-    { trig = '([^%a])mbf', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mbf', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathbf{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -104,7 +104,7 @@ return {
   ),
   -- MATH BLACKBOARD i.e. \mathbb
   s(
-    { trig = '([^%a])mbb', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mbb', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\mathbb{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -114,7 +114,7 @@ return {
   ),
   -- REGULAR TEXT i.e. \text (in math environments)
   s(
-    { trig = '([^%a])tee', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])tee', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\text{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -125,7 +125,7 @@ return {
   ),
   -- OPERATORS
   s(
-    { trig = '([^%a])mop', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])mop', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\operatorname{<>}', {
       f(function(_, snip)
         return snip.captures[1]

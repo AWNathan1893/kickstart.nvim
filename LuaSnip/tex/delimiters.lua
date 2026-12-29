@@ -4,7 +4,7 @@ local get_visual = helpers.get_visual
 -- Math context detection
 local tex = {}
 tex.in_mathzone = function()
-  return vim.fn['vimtex#syntax#in_mathzone']() == 1
+  return require 'in_math'()
 end
 tex.in_text = function()
   return not tex.in_mathzone()
@@ -14,7 +14,7 @@ end
 return {
   -- LEFT/RIGHT PARENTHESES
   s(
-    { trig = '([^%a])l%(', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])l%(', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\left(<>\\right)', {
       f(function(_, snip)
         return snip.captures[1]
@@ -24,7 +24,7 @@ return {
   ),
   -- LEFT/RIGHT SQUARE BRACES
   s(
-    { trig = '([^%a])l%[', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])l%[', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\left[<>\\right]', {
       f(function(_, snip)
         return snip.captures[1]
@@ -34,7 +34,7 @@ return {
   ),
   -- LEFT/RIGHT CURLY BRACES
   s(
-    { trig = '([^%a])l%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])l%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\left\\{<>\\right\\}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -44,7 +44,7 @@ return {
   ),
   -- BIG PARENTHESES
   s(
-    { trig = '([^%a])b%(', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])b%(', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\big(<>\\big)', {
       f(function(_, snip)
         return snip.captures[1]
@@ -54,7 +54,7 @@ return {
   ),
   -- BIG SQUARE BRACES
   s(
-    { trig = '([^%a])b%[', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])b%[', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\big[<>\\big]', {
       f(function(_, snip)
         return snip.captures[1]
@@ -64,7 +64,7 @@ return {
   ),
   -- BIG CURLY BRACES
   s(
-    { trig = '([^%a])b%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])b%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\big\\{<>\\big\\}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -74,7 +74,7 @@ return {
   ),
   -- ESCAPED CURLY BRACES
   s(
-    { trig = '([^%a])\\%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet', priority = 2000 },
+    { trig = '(%f[%a])\\%{', regTrig = true, wordTrig = false, snippetType = 'autosnippet', priority = 2000 },
     fmta('<>\\{<>\\}', {
       f(function(_, snip)
         return snip.captures[1]

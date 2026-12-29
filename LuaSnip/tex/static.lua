@@ -6,7 +6,7 @@ local line_begin = require('luasnip.extras.expand_conditions').line_begin
 -- Environment/syntax context detection
 local tex = {}
 tex.in_mathzone = function()
-  return vim.fn['vimtex#syntax#in_mathzone']() == 1
+  return require 'in_math'()
 end
 tex.in_text = function()
   return not tex.in_mathzone()
@@ -31,7 +31,7 @@ return {
     t '\\text{ for which } ',
   }, { condition = tex.in_mathzone }),
   s({ trig = 'and', snippetType = 'snippet' }, {
-    t '\\quad \\text{and} \\quad',
+    t '\\quad \\text{and} \\quad ',
   }, { condition = tex.in_mathzone }),
   s({ trig = 'uall', snippetType = 'autosnippet' }, {
     t '\\text{ for all } ',
@@ -45,7 +45,7 @@ return {
   s({ trig = ';8', snippetType = 'autosnippet' }, {
     t '\\infty',
   }),
-  s({ trig = '([^%a])ii', snippetType = 'autosnippet' }, {
+  s({ trig = '(%f[%a])ii', snippetType = 'autosnippet' }, {
     t '\\item ',
   }, { condition = line_begin }),
   s({ trig = '--', snippetType = 'snippet' }, { t '% --------------------------------------------- %' }, { condition = line_begin }),

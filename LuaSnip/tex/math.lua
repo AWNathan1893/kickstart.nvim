@@ -4,7 +4,7 @@ local get_visual = helpers.get_visual
 -- Math context detection
 local tex = {}
 tex.in_mathzone = function()
-  return vim.fn['vimtex#syntax#in_mathzone']() == 1
+  return require 'in_math'()
 end
 tex.in_text = function()
   return not tex.in_mathzone()
@@ -78,7 +78,7 @@ return {
   ),
   -- EULER'S NUMBER SUPERSCRIPT SHORTCUT
   s(
-    { trig = '([^%a])ee', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])ee', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>e^{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -133,7 +133,7 @@ return {
   ),
   -- BMATRIX, i.e. \bmatrix env
   s(
-    { trig = '([^%a])bm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])bm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta(
       [[
       <>\begin{bmatrix}
@@ -151,7 +151,7 @@ return {
   ),
   -- PMATRIX, i.e. \pmatrix env
   s(
-    { trig = '([^%a])pm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])pM', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta(
       [[
       <>\begin{pmatrix}
@@ -169,7 +169,7 @@ return {
   ),
   -- FRACTION
   s(
-    { trig = '([^%a])ff', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])ff', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\frac{<>}{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -181,7 +181,7 @@ return {
   ),
   -- INNER PRODUCT
   s(
-    { trig = '([^%a])inp', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])inp', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\left\\langle {<>},{<>} \\right\\rangle', {
       f(function(_, snip)
         return snip.captures[1]
@@ -193,7 +193,7 @@ return {
   ),
   -- FLOOR
   s(
-    { trig = '([^%a])fl', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])fl', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\left\\lfloor <> \\right\\rfloor', {
       f(function(_, snip)
         return snip.captures[1]
@@ -204,7 +204,7 @@ return {
   ),
   -- CEIL
   s(
-    { trig = '([^%a])ce', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])ce', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\left\\lceil <> \\right\\rceil', {
       f(function(_, snip)
         return snip.captures[1]
@@ -215,7 +215,7 @@ return {
   ),
   -- ABSOLUTE VALUE
   s(
-    { trig = '([^%a])aa', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])aa', regTrig = true, wordTrig = false, snippetType = 'autosnippet' },
     fmta('<>\\abs{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -226,7 +226,7 @@ return {
   ),
   -- SQUARE ROOT
   s(
-    { trig = '([^%a])sq', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])sq', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\sqrt{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -271,7 +271,7 @@ return {
   ),
   -- SUM with lower limit
   s(
-    { trig = '([^%a])sM', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])sM', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\sum_{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -282,7 +282,7 @@ return {
   ),
   -- SUM with upper and lower limit
   s(
-    { trig = '([^%a])smm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])smm', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\sum_{<>}^{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -294,7 +294,7 @@ return {
   ),
   -- INTEGRAL with lower limit
   s(
-    { trig = '([^%a])intt', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])intt', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\int_{<>}', {
       f(function(_, snip)
         return snip.captures[1]
@@ -305,8 +305,8 @@ return {
   ),
   -- INTEGRAL from positive to negative infinity
   s(
-    { trig = '([^%a])intf', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
-    fmta('<>\\int_{\\infty}^{\\infty}', {
+    { trig = '(%f[%a])intf', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    fmta('<>\\int_{-\\infty}^{\\infty}', {
       f(function(_, snip)
         return snip.captures[1]
       end),
@@ -315,7 +315,7 @@ return {
   ),
   -- BOXED command
   s(
-    { trig = '([^%a])bb', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
+    { trig = '(%f[%a])bb', wordTrig = false, regTrig = true, snippetType = 'autosnippet' },
     fmta('<>\\boxed{<>}', {
       f(function(_, snip)
         return snip.captures[1]

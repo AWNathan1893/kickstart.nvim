@@ -45,7 +45,7 @@ let g:vimtex_quickfix_ignore_filters = [
       \ 'LaTeX Warning: .\+ float specifier changed to',
       \ 'Package siunitx Warning: Detected the "physics" package:',
       \ 'Package hyperref Warning: Token not allowed in a PDF string',
-      " \ 'Fatal error occurred, no output PDF file produced!',
+      \ 'Fatal error occurred, no output PDF file produced!',
       \]
 
 " if g:os_current == "Linux"
@@ -56,7 +56,7 @@ let g:vimtex_quickfix_ignore_filters = [
 "   echom "Error: LaTeX forward show not supported on this OS"
 " endif
 
-" let g:vimtex_view_method = 'sioyek'
+let g:vimtex_view_method = 'skim'
 
 " Don't automatically open PDF viewer after first compilation
 let g:vimtex_view_automatic = 0
@@ -75,3 +75,15 @@ let g:vimtex_view_automatic = 0
 "     \   '-interaction=nonstopmode',
 "     \ ],
 "     \}
+"
+
+" For focus after inverse search
+function! s:TexFocusVim() abort
+  silent execute "!open -a kitty"
+  redraw!
+endfunction
+
+augroup vimtex_event_focus
+  au!
+  au User VimtexEventViewReverse call s:TexFocusVim()
+augroup END
