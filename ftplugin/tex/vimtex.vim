@@ -188,7 +188,7 @@ map ]R <plug>(vimtex-]R)
 map [r <plug>(vimtex-[r)
 map [R <plug>(vimtex-[R)
 
-map ]/ <plug>(vimtex-]/
-map ]* <plug>(vimtex-]star
-map [/ <plug>(vimtex-[/
-map [* <plug>(vimtex-[star
+map ]/ <plug>(vimtex-]/)
+map ]* <plug>(vimtex-]star)
+map [/ <plug>(vimtex-[/)
+map [* <plug>(vimtex-[star)

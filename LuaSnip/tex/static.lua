@@ -39,6 +39,9 @@ return {
   s({ trig = 'toc', snippetType = 'autosnippet' }, {
     t '\\tableofcontents',
   }, { condition = line_begin }),
+  s({ trig = ';6', snippetType = 'autosnippet' }, {
+    t '\\partial',
+  }),
   s({ trig = ';8', snippetType = 'autosnippet' }, {
     t '\\infty',
   }),
