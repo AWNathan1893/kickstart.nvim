@@ -1,6 +1,6 @@
 " LateX-specfic configuration related to the VimTeX plugin
 
-" Only load this plugin it has not yet been loaded for this buffer
+" Only load this plugin if it has not yet been loaded for this buffer
 
 " Adapted from @ejmastnak's dotfiles: https://github.com/ejmastnak/dotfiles/blob/main/config/nvim/ftplugin/tex/vimtex.vim
 

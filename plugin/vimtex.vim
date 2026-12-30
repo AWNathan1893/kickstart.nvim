@@ -79,7 +79,7 @@ let g:vimtex_view_automatic = 0
 
 " For focus after inverse search
 function! s:TexFocusVim() abort
-  silent execute "!open -a kitty"
+  silent execute "!open -a xterm-kitty"
   redraw!
 endfunction
 
